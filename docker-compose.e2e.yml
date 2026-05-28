@@ -1,0 +1,18 @@
+services:
+  e2e:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      API_URL: http://api:8000
+      API_KEY: super-secret-api-key
+      WEBHOOK_HOST: 0.0.0.0
+      WEBHOOK_PORT: "9000"
+      WEBHOOK_URL: http://e2e:9000/webhook
+    command: python tests/e2e/test_payment_flow.py
+    depends_on:
+      api:
+        condition: service_started
+      consumer:
+        condition: service_started

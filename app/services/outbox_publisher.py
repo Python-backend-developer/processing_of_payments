@@ -1,0 +1,4 @@
+from app.services.outbox_dispatcher import dispatch_outbox_batch, outbox_dispatch_loop
+
+publish_outbox_once = dispatch_outbox_batch
+outbox_publisher_loop = outbox_dispatch_loop

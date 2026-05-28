@@ -1,0 +1,3 @@
+from app.services.gateway_emulator import run_gateway_emulation
+
+emulate_payment_gateway = run_gateway_emulation
